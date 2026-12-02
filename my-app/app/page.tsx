@@ -6,7 +6,8 @@ import Link from 'next/link';
 import './globals.css';
 import Movies from '../components/movies';
 import Series from '../components/series';
-
+import CallTMDBAPI from '../components/TmdbCall';
+//import { getMovie, MovieNotFoundError } from "./lib/tmdb";
 
 export default function MoviesPage() {
   const [movies, setMovies] = useState([]);
@@ -14,6 +15,8 @@ export default function MoviesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  //getMovie(2);
+  CallTMDBAPI();
   useEffect(() => {
     const fetchPopularMovies = async () => {
       const apiKey = process.env.TMDB_API_KEY;

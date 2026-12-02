@@ -55,7 +55,7 @@ export default function MovieDetailsPage() {
 
   useEffect(() => {
     const fetchMovieDetails = async () => {
-      const apiKey = process.env.NEXT_PUBLIC_TMDB_API_KEY;
+      const apiKey = process.env.TMDB_API_KEY;
       const url = `https://api.themoviedb.org/3/movie/${id}?api_key=${apiKey}&language=fr-FR`;
       try {
         const response = await axios.get(url);
