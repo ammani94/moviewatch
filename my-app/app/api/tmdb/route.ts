@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 export async function POST() {
   const apiKey = process.env.TMDB_API_KEY;
+  console.log("apiKey",apiKey);
   try {
     const response = await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${apiKey}&language=fr-FR`, {});
     if (!response.ok) {

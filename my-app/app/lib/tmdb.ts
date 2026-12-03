@@ -2,15 +2,10 @@ import "server-only";
 import { cache } from "react";
 
 const TMDB_API_URL = "https://api.themoviedb.org/3";
-
-const headers = {
-  accept: "application/json",
-  Authorization: `Bearer ${process.env.TMDB_API_KEY}`,
-};
+const apiKey = process.env.TMDB_API_KEY;
 
 async function tmdbFetch(path: string) {
-  const res = await fetch(`${TMDB_API_URL}${path}?language=fr-FR`, {
-    headers,
+  const res = await fetch(`${TMDB_API_URL}${path}?api_key=${apiKey}&language=fr-FR`, {
     next: { revalidate: 3600 },
   });
   if (res.status === 404) throw new MovieNotFoundError();
