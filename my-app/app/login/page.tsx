@@ -26,12 +26,12 @@ export default function LoginPage() {
     setIsLoading(true);
     setError('');
     try {
-      const response = await axios.post('http://localhost:3001/signin', formData);
-      const user  = response.data.userInfo;
-      const userId  = response.data.userId;
-      setUser(user);
-      setUserId(userId);
+      const response = await axios.post('/backend/signin', formData);
       if (response.data.success) {
+        const user  = response.data.userInfo;
+        const userId  = response.data.userId;
+        setUser(user);
+        setUserId(userId);
         await router.push('/');
       }
     } catch (err) {
@@ -52,7 +52,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit}>
+        <form>
           <div className="mb-4">
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
               Email

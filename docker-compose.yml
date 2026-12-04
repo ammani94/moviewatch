@@ -29,6 +29,7 @@ services:
     environment:
       - NODE_ENV=development
       - HOST=0.0.0.0
+      - BACKEND_URL=http://moviewatch_backend:3001
 
   moviewatch_python_test:
     platform: linux/amd64
